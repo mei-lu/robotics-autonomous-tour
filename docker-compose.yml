@@ -1,0 +1,14 @@
+name: autonomous-house-tour
+
+services:
+  sim:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: autonomous-house-tour:jazzy
+    container_name: autonomous-house-tour
+    ports:
+      - "127.0.0.1:6080:6080"
+    volumes:
+      - .:/workspace
+    shm_size: 1gb
