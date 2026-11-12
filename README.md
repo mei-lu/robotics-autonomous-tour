@@ -14,3 +14,18 @@ Open http://localhost:6080/vnc.html and click Connect to see Gazebo.
 docker compose exec sim bash          # shell in the container
 docker compose down                   # stop
 ```
+
+
+# Phase 1 (Robot initial position = 6.27, -3.81, 0.5 (x,y,z))
+
+To run Phase 1 testing.
+
+```bash
+docker compose exec sim bash /workspace/docker/start-phase1.sh
+```
+
+In a new terminal.
+
+```bash
+docker compose exec sim bash -lc 'source /opt/ros/jazzy/setup.bash && source /workspace/ros2_ws/install/setup.bash && python3 /workspace/student_example/minimal_policy.py'
+```
