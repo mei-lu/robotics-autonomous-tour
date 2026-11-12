@@ -16,7 +16,7 @@ docker compose down                   # stop
 ```
 
 
-# Phase 1 (Robot initial position = 6.27, -3.81, 0.5 (x,y,z))
+### Phase 1 (Robot initial position = 6.27, -3.81, 0.5 (x,y,z))
 
 To run Phase 1 testing.
 
