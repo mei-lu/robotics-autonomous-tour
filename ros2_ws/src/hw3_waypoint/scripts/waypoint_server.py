@@ -112,7 +112,7 @@ class WaypointServer(Node):
         if not all(math.isfinite(v) for v in (goal.x, goal.y, goal.theta)):
             handle.abort()
             return self.result('INVALID_GOAL', 'x, y, theta must be finite numbers')
-        if not (-2.75 <= goal.x <= 8.0 and -4.8 <= goal.y <= 4.8):
+        if not (-9.5 <= goal.x <= 9.5 and -5.8 <= goal.y <= 5.8):  # whole house
             handle.abort()
             return self.result('INVALID_GOAL', 'waypoint is outside the permitted map bounds')
         with self.lock:

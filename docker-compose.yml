@@ -12,3 +12,5 @@ services:
     volumes:
       - .:/workspace
     shm_size: 1gb
+    init: true
+    command: bash /workspace/docker/run-stack.sh
