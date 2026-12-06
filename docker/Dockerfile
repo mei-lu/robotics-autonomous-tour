@@ -14,7 +14,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xfce4 xfce4-terminal dbus-x11 \
     xvfb x11vnc novnc websockify x11-utils \
     mesa-utils libgl1-mesa-dri unzip \
+    python3-colcon-common-extensions ros-jazzy-rosidl-default-generators ros-jazzy-rviz2 \
     && rm -rf /var/lib/apt/lists/*
+
+# PyTorch (CPU only) for the A2C policy
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip3 install --no-cache-dir --break-system-packages torch==2.5.1 \
+       --index-url https://download.pytorch.org/whl/cpu
 
 # small_house was built for Gazebo Classic. Two fixes for Harmonic:
 #  1. mesh URIs are "file://models/<name>/..." (relative), rewrite to model://
